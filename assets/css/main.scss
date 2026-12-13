@@ -77,12 +77,23 @@ h1, h2, h3 {
 .theme-pill--aerospace     { color: #a04000; border-color: #a04000; }
 .theme-pill--hardware      { color: #7d6608; border-color: #7d6608; }
 
+.research-group-title {
+  border-inline-start: 4px solid var(--research-theme);
+  padding-inline-start: 0.55rem;
+}
+
 /* Card grid */
 .project-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
   gap: 1.75rem;
   margin-top: 0.5rem;
+}
+
+.research-row + .research-row { margin-top: 1.65rem; }
+.research-row-title { margin-bottom: 0.65rem; color: #0f766e; }
+.project-grid--research-row {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
 }
 
 /* Individual card */
@@ -132,15 +143,14 @@ h1, h2, h3 {
 }
 
 .project-card__tag {
-  display: inline-block;
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  align-self: flex-start;
+  font-size: 0.69rem;
+  font-weight: 600;
   padding: 2px 7px;
-  border-radius: 3px;
+  border: 1px solid #d5dddd;
+  border-radius: 999px;
   margin-bottom: 0.55rem;
-  color: #fff;
+  color: #40514e;
 }
 
 .project-card__title {
@@ -161,6 +171,11 @@ h1, h2, h3 {
   -webkit-box-orient: vertical;
   overflow: hidden;
   margin-bottom: 0.75rem;
+}
+
+.project-card__collaboration {
+  font-size: 0.8rem;
+  color: #40514e;
 }
 
 .project-card__footer {

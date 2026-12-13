@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simultaneous thinking and acting for safe, adaptive, and resource-aware autonomy · Himani Sinhmar</title>
+<link rel="stylesheet" href="{{ '/assets/css/research-poster.css' | relative_url }}?v=orange">
+</head>
+<body>
+<div id="viewport">
+<main id="canvas" aria-label="Research poster">
+
+  <header id="hdr" class="hdr dimmable">
+    <div class="hdr-top">
+      <div class="hdr-text">
+        <h1 class="hdr-title">Simultaneous thinking and acting for <span class="o">safe</span>, <span class="o">adaptive</span>, and <span class="o">resource-aware</span> autonomy</h1>
+      </div>
+    </div>
+    <p id="thesis" class="thesis">My goal is to enable robots to <span class="o">decide promptly</span> while <span class="o">acting safely</span> as they interact in the real world</p>
+  </header>
+
+  <div class="kicker dimmable" style="left:48px;width:592px">Motivation</div>
+  <div class="kicker dimmable" style="left:680px;width:2212px">Research contributions</div>
+  <div class="kicker dimmable" style="left:2932px;width:860px">Future research</div>
+
+  <section class="panel" tabindex="0" id="p2" aria-label="Fluid interaction">
+    <h2 class="ptitle"><span><span class="o">Fluid interaction</span></span></h2>
+    <div class="mgrid grow">
+      <div class="m"><video src="{{ '/media/research/shibuya-crossing.mp4' | relative_url }}" poster="{{ '/media/research/shibuya-crossing.jpg' | relative_url }}" muted loop playsinline preload="none"></video><span class="tl">Shibuya Crossing, Tokyo</span></div>
+      <div class="m"><video src="{{ '/media/research/hanoi-traffic.mp4' | relative_url }}" poster="{{ '/media/research/hanoi-traffic.jpg' | relative_url }}" muted loop playsinline preload="none"></video><span class="tl">Hanoi traffic</span></div>
+      <div class="m"><video src="{{ '/media/research/physical-assistance.mp4' | relative_url }}" poster="{{ '/media/research/physical-assistance.jpg' | relative_url }}" muted loop playsinline preload="none"></video><span class="tl">physical assistance</span></div>
+      <div class="m"><video src="{{ '/media/research/co-manipulation.mp4' | relative_url }}" poster="{{ '/media/research/co-manipulation.jpg' | relative_url }}" muted loop playsinline preload="none"></video><span class="tl">co-manipulation</span></div>
+    </div>
+    <h2 class="ptitle sec2"><span><span class="o">Freezing-robot</span> problem</span></h2>
+    <div class="m freeze"><video src="{{ '/media/research/gridlocked-cars.mp4' | relative_url }}" poster="{{ '/media/research/gridlocked-cars.jpg' | relative_url }}" muted loop playsinline preload="none" aria-label="Self-driving cars gridlocked in a parking lot"></video></div>
+  </section>
+
+  <section class="panel" tabindex="0" id="p3" aria-label="Action and response">
+    <div class="insight">
+      <span class="bang" aria-hidden="true">!</span>
+      <p>Information needed to make intelligent decisions often emerges <em>only through interaction</em> and remains useful <em>only briefly</em></p>
+    </div>
+    <p class="question">How can robots <em class="o">proactively</em> shape local interactions to <em class="o">steer</em> emergent behavior toward <span class="o">safe</span>, <span class="o">task-relevant</span> outcomes?</p>
+    <div class="loop">
+      <svg viewBox="0 20 540 260" role="img" aria-label="Action and response form a loop">
+        <defs>
+          <marker id="ahO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E97132"/></marker>
+        </defs>
+        <circle r="10" fill="#E97132" class="amb">
+          <animateMotion dur="3s" repeatCount="indefinite" path="M115,150 L115,109 C115,10 425,10 425,109 L425,191 C425,290 115,290 115,191 Z"/>
+        </circle>
+        <rect x="10" y="113" width="210" height="74" rx="18" fill="#F8D3BE"/>
+        <rect x="320" y="113" width="210" height="74" rx="18" fill="#F8D3BE"/>
+        <text x="115" y="164" text-anchor="middle" class="svgt" font-size="40">action</text>
+        <text x="425" y="164" text-anchor="middle" class="svgt" font-size="40">response</text>
+        <path d="M115,109 C115,10 425,10 425,103" fill="none" stroke="#E97132" stroke-width="5" marker-end="url(#ahO)"/>
+        <path d="M425,191 C425,290 115,290 115,197" fill="none" stroke="#E97132" stroke-width="5" marker-end="url(#ahO)"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="panel" tabindex="0" id="p4" data-notch="br" aria-label="Neuromorphic decision dynamics">
+      <h2 class="ptitle"><span>Neuromorphic decision dynamics for <br><span class="o">on-the-fly adaptation</span></span></h2>
+    <div class="ndd-arch">
+      <svg id="ndd-svg" viewBox="0 0 1180 312" role="img" aria-label="NDD architecture: long-horizon planning sends nominal motion to neuromorphic decision dynamics, where an internal decision state z(t) and physical action a(t) evolve together; the loop closes through actuation, the environment and perception">
+        <defs>
+          <marker id="ahK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker>
+        </defs>
+        <text x="127" y="62" text-anchor="middle" class="svgt" font-size="31">Planning</text>
+        <rect x="10" y="85" width="235" height="175" fill="#FAE3E3" stroke="#D99A9A" stroke-width="2.5"/>
+        <text x="127" y="166" text-anchor="middle" class="svgt" font-size="29">Long-horizon</text>
+        <text x="127" y="200" text-anchor="middle" class="svgt" font-size="29">reasoning</text>
+        <path d="M247,142 H386" stroke="#111" stroke-width="3" marker-end="url(#ahK)"/>
+        <text x="316" y="128" text-anchor="middle" class="svgt" font-size="26">nominal</text>
+        <text x="316" y="168" text-anchor="middle" class="svgt" font-size="26">motion</text>
+        <path d="M390,228 H251" stroke="#111" stroke-width="3" marker-end="url(#ahK)"/>
+        <text x="320" y="258" text-anchor="middle" class="svgt" font-size="26">re-plan</text>
+        <text x="617" y="30" text-anchor="middle" class="svgt" font-size="30">Neuromorphic decision dynamics</text>
+        <rect x="392" y="45" width="450" height="262" rx="30" fill="#E3EEDC" stroke="#9CC48A" stroke-width="3" stroke-dasharray="11 8"/>
+        <rect x="428" y="92" width="378" height="180" fill="#FFE3CC" stroke="#E0A030" stroke-width="3"/>
+        <text x="617" y="130" text-anchor="middle" class="svgt" font-size="26">internal decision state <tspan font-weight="700">z</tspan>(<tspan font-style="italic">t</tspan>)</text>
+        <text x="617" y="258" text-anchor="middle" class="svgt" font-size="26">physical action <tspan font-weight="700">a</tspan>(<tspan font-style="italic">t</tspan>)</text>
+        <path d="M578,222.6 A78,38 0 0,1 578,155.4" fill="none" stroke="#111" stroke-width="3.5" marker-end="url(#ahK)"/>
+        <path d="M656,155.4 A78,38 0 0,1 656,222.6" fill="none" stroke="#111" stroke-width="3.5" marker-end="url(#ahK)"/>
+        <circle r="7" fill="#E97132" class="amb">
+          <animateMotion dur="3s" repeatCount="indefinite" path="M539,189 A78,38 0 1,1 695,189 A78,38 0 1,1 539,189 Z"/>
+        </circle>
+        <path d="M720,92 C765,58 855,58 896,88" fill="none" stroke="#111" stroke-width="3.5" marker-end="url(#ahK)"/>
+        <text x="808" y="60" text-anchor="middle" font-size="32" font-weight="700" class="svgm">a</text>
+        <rect x="900" y="62" width="250" height="62" fill="#F2F2F2" stroke="#555" stroke-width="2.5"/>
+        <text x="1025" y="103" text-anchor="middle" class="svgt" font-size="30">Actuation</text>
+        <path d="M1025,124 V150" stroke="#111" stroke-width="3" marker-end="url(#ahK)"/>
+        <path d="M948,214 a24,22 0 0,1 4,-40 a32,24 0 0,1 50,-16 a36,26 0 0,1 64,-2 a32,24 0 0,1 50,14 a24,22 0 0,1 2,42 a30,16 0 0,1 -48,8 a44,20 0 0,1 -76,0 a30,16 0 0,1 -46,-6 z" fill="#F2F2F2" stroke="#9A9A9A" stroke-width="2.5"/>
+        <text x="1025" y="200" text-anchor="middle" class="svgt" font-size="29">Environment</text>
+        <path d="M1025,226 V242" stroke="#111" stroke-width="3" marker-end="url(#ahK)"/>
+        <rect x="900" y="246" width="250" height="62" fill="#F2F2F2" stroke="#555" stroke-width="2.5"/>
+        <text x="1025" y="287" text-anchor="middle" class="svgt" font-size="30">Perception</text>
+        <path d="M898,278 C858,306 774,308 742,278" fill="none" stroke="#111" stroke-width="3.5" marker-end="url(#ahK)"/>
+        <text x="838" y="312" text-anchor="middle" font-size="34" class="svgm">𝒳</text>
+        <circle r="8" fill="#E97132" class="amb">
+          <animateMotion dur="4.2s" repeatCount="indefinite" path="M720,92 C765,58 855,58 896,88 L1025,93 L1025,277 L898,278 C858,306 774,308 742,278"/>
+        </circle>
+      </svg>
+    </div>
+    <div class="p4mid">
+      <img class="closedloop" src="{{ '/media/research/decision-action-perception.svg' | relative_url }}?v=orange" alt="Decision–action–perception closed loop: the decisions (z_i, z_j, …) set the actions (a_i, a_j, …) through A; the actions shape what agent i perceives, 𝒳_i, which feeds back into z_i through h">
+      <p class="cite"><a href="https://arxiv.org/abs/2610.33271" target="_blank" rel="noopener">arXiv (under review)</a></p>
+    </div>
+    <div class="eqcol grow">
+
+      <div class="eqbox grow">
+        <div class="eqlbl">internal decision <math><msub><mi>z</mi><mi>i</mi></msub><mo>∈</mo><mi>ℝ</mi></math>: speed up or slow down</div>
+        <math display="block" class="eq"><msub><mi>τ</mi><mi>z</mi></msub><msub><mover accent="true"><mi>z</mi><mo class="dot">⋅</mo></mover><mi>i</mi></msub><mo>=</mo><mo>−</mo><msub><mi>z</mi><mi>i</mi></msub><mo>+</mo><mi>S</mi><mo stretchy="false">(</mo><munder><mrow class="fb"><mi>h</mi><mo stretchy="false">(</mo><msub><mi>𝒳</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>𝐳</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><mtext class="fbl">interaction feedback</mtext></munder><mo stretchy="false">)</mo></math>
+        <div class="eqlbl">decision to speed map</div>
+        <math display="block" class="eq"><mi>A</mi><mo>(</mo><msub><mi>z</mi><mi>i</mi></msub><mo>)</mo><mo>=</mo><msub><mi>κ</mi><mi>a</mi></msub><mi>tanh</mi><mo>⁡</mo><mo>(</mo><msub><mi>κ</mi><mi>z</mi></msub><msub><mi>z</mi><mi>i</mi></msub><mo>)</mo></math>
+        <div class="eqlbl">physical action <math><msub><mi>v</mi><mi>i</mi></msub></math>: speed</div>
+        <math display="block" class="eq"><msub><mover accent="true"><mi>v</mi><mo class="dot">⋅</mo></mover><mi>i</mi></msub><mo>=</mo><mi>f</mi><mo>(</mo><msub><mi>v</mi><mi>i</mi></msub><mo>,</mo><msubsup><mi>v</mi><mi>i</mi><mi>nom</mi></msubsup><mo>+</mo><mi>A</mi><mo>(</mo><msub><mi>z</mi><mi>i</mi></msub><mo>)</mo><mo>)</mo></math>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" tabindex="0" id="p5" data-notch="tr" aria-label="Fluid navigation">
+    <div class="p5top">
+      <h2 class="ptitle"><span>A <span class="o">unified</span> approach to <i>fluid</i> navigation in the real world</span></h2>
+
+    </div>
+    <div class="duo grow">
+      <div class="m"><video src="{{ '/media/research/robot-intersections.mp4' | relative_url }}" poster="{{ '/media/research/robot-intersections.jpg' | relative_url }}" muted loop playsinline preload="none"></video></div>
+      <div class="m"><video src="{{ '/media/research/social-navigation.mp4' | relative_url }}" poster="{{ '/media/research/social-navigation.jpg' | relative_url }}" muted loop playsinline preload="none"></video></div>
+      <p class="cap"><span class="oi">joint guarantees</span> of safety and task progress</p>
+      <p class="cap"><span class="oi">social</span> navigation</p>
+      <p class="cite"><a href="https://arxiv.org/abs/2610.33271" target="_blank" rel="noopener">arXiv (under review)</a></p>
+    </div>
+    <div class="featboxes">
+      <ul class="feat"><li><b class="oi">tunable</b> emergent coordination</li><li>fully <b class="oi">decentralized</b></li><li><b class="oi">fast</b> onboard computations</li></ul>
+      <ul class="feat"><li><b class="oi">robust</b> and <b class="oi">scalable</b></li><li><b class="oi">on-the-fly</b> adaptation</li><li><b class="oi">plug-and-play</b> integration</li></ul>
+    </div>
+  </section>
+
+  <section class="panel" tabindex="0" id="p6" data-notch="bl" aria-label="Across tasks and embodiments">
+    <h2 class="ptitle"><span>Towards <span class="o">generalization</span>: NDD extends across <i>tasks</i> and <i>embodiments</i></span></h2>
+    <div class="p6top grow">
+      <div id="uam" class="blk">
+        <span class="tag-o">Urban air mobility</span>
+        <div class="m contain white grow"><video src="{{ '/media/research/urban-air-mobility.mp4' | relative_url }}" poster="{{ '/media/research/urban-air-mobility.jpg' | relative_url }}" muted loop playsinline preload="none"></video></div>
+        <p class="cite"><a href="https://arxiv.org/abs/2610.33271" target="_blank" rel="noopener">arXiv (under review)</a></p>
+      </div>
+      <div id="envmon" class="blk">
+        <span class="tag-o">Environment monitoring</span>
+        <div class="fit grow"><video src="{{ '/media/research/environment-monitoring.mp4' | relative_url }}" poster="{{ '/media/research/environment-monitoring.jpg' | relative_url }}" muted loop playsinline preload="none" aria-label="Simulated fleet self-organizing around targets that appear and disappear"></video></div>
+        <p class="cite">[<b>Sinhmar</b> et al., <i>CDC 2026</i>]</p>
+      </div>
+    </div>
+    <div class="p6top p6bot grow">
+        <div id="manip" class="blk">
+          <span class="tag-o">Multi-arm coordination</span>
+          <div class="m contain white grow"><img src="{{ '/media/research/multi-arm-coordination.webp' | relative_url }}" alt="Two robot arms working together on a fixture"></div>
+          <p class="cite">{% include research-collaboration.html lab="trio" %}</p>
+        </div>
+        <div id="octo" class="blk">
+          <span class="tag-o">Multi-DOF control of soft robot</span>
+          <div class="fit grow">
+
+            <video src="{{ '/media/research/soft-robot-control.mp4' | relative_url }}" poster="{{ '/media/research/soft-robot-control.jpg' | relative_url }}" muted loop playsinline preload="none" aria-label="Octopus-inspired soft robot simulation"></video>
+          </div>
+          <p class="cite">{% include research-collaboration.html lab="ranzani" %}</p>
+        </div>
+    </div>
+  </section>
+
+  <section class="panel" tabindex="0" id="p7" data-notch="tl" aria-label="Hardware and control co-design">
+    <div class="p7top">
+      <h2 class="ptitle"><span>Hardware and control <span class="o">co-design</span></span></h2>
+    </div>
+    <ol class="grow qbox">
+      <li>How <span class="oi">minimal</span> can a robot’s abilities be while still <span class="oi">guaranteeing</span> task success?</li>
+      <li>What <span class="oi">quantifiable trade-offs</span> emerge when balancing onboard hardware capabilities with control design?</li>
+    </ol>
+    <div class="p7a grow">
+      <p class="it cap">Control of minimalist robotic swarm</p>
+      <p class="it cap">Motion planning of crazyflie drone</p>
+      <div class="m"><video src="{{ '/media/research/minimalist-swarm.mp4' | relative_url }}" poster="{{ '/media/research/minimalist-swarm.jpg' | relative_url }}" muted loop playsinline preload="none"></video></div>
+      <div class="m"><video src="{{ '/media/research/palm-sized-drone.mp4' | relative_url }}" poster="{{ '/media/research/palm-sized-drone.jpg' | relative_url }}" muted loop playsinline preload="none"></video></div>
+      <p class="cite">[<b>Sinhmar</b>, Kress-Gazit, <i>IROS’22, DARS’24</i>]<br><span class="it">Control for a microscopic soft robot sheet</span><br>[Liu*, Wang*, <b>Sinhmar</b> et al., <i>Nature Materials</i> 2025]</p>
+      <p class="cite">[<b>Sinhmar</b> et al., <i>ICRA’24</i>, Patented]<br>[Greiff, <b>Sinhmar</b> et al., <i>TCST’24</i>]</p>
+    </div>
+  </section>
+
+  <figure id="hub" class="hub dimmable" role="img" aria-label="Adaptive Autonomy, drawing on collective behavior, neuroscience, control theory, and dynamical systems">
+    <img src="{{ '/media/research/adaptive-autonomy.webp' | relative_url }}" alt="">
+  </figure>
+
+  <section class="panel" tabindex="0" id="p8" aria-label="Physical interaction as a computational resource">
+
+    <h2 class="ptitle"><span>Physical interaction as a <span class="o">computational resource</span></span></h2>
+    <div class="composite">
+      <div class="taxcol">
+        <div class="colhead">Embodied task taxonomy</div>
+        <ul class="taxlist">
+          <li class="nav">Navigation</li>
+          <li class="env">Environment monitoring</li>
+          <li class="obj">Object transportation</li>
+          <li class="phy">Physical assistance</li>
+          <li class="add">Additional task families</li>
+        </ul>
+        <svg class="brace" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2,1 C9,1 10,3 10,8 L10,44 C10,48 12,50 18,50 C12,50 10,52 10,56 L10,92 C10,97 9,99 2,99"/></svg>
+      </div>
+      <div class="archwrap">
+        <svg id="arch" viewBox="0 0 536 730" role="img" aria-label="Planning (long-horizon reasoning, slower) sends goals and constraints to embodied decision-making (internal decision and physical action, faster), which can request a replan; actuation, environment and perception close the loop">
+          <defs>
+            <marker id="ahK2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker>
+            <marker id="ahB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F4FB5"/></marker>
+            <marker id="ahR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B8651B"/></marker>
+            <linearGradient id="peanutFill" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#D5E4F7"/><stop offset=".5" stop-color="#ECEAE4"/><stop offset="1" stop-color="#FFF0C0"/></linearGradient>
+            <linearGradient id="peanutLine" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#6F94C8"/><stop offset="1" stop-color="#D9B44A"/></linearGradient>
+          </defs>
+          <g id="arch-plan">
+            <rect x="8" y="6" width="448" height="120" rx="14" fill="#EEE5F1" stroke="#D6B0E0" stroke-width="2.5" stroke-dasharray="9 6"/>
+            <text x="232" y="56" text-anchor="middle" class="svgt" font-size="34" font-weight="700">Planning</text>
+            <text x="232" y="100" text-anchor="middle" class="svgt" font-size="28">long horizon reasoning</text>
+            <path d="M112,128 V196" stroke="#111" stroke-width="3" marker-end="url(#ahK2)"/>
+            <text x="102" y="170" text-anchor="end" class="svgt" font-size="25">goal</text>
+            <text x="122" y="170" class="svgt" font-size="25">constraint</text>
+            <path d="M352,200 V132" stroke="#111" stroke-width="3" marker-end="url(#ahK2)"/>
+            <text x="363" y="170" class="svgt" font-size="25">replan</text>
+          </g>
+          <g id="arch-emb">
+            <rect x="6" y="202" width="450" height="398" rx="24" fill="#E1EDDB" stroke="#9CC48A" stroke-width="2.5" stroke-dasharray="9 7"/>
+            <text x="231" y="252" text-anchor="middle" class="svgt" font-size="33" font-weight="700">Embodied</text>
+            <text x="231" y="292" text-anchor="middle" class="svgt" font-size="33" font-weight="700">decision-making</text>
+            <path d="M185.7,398 C210,416 252,416 276.3,398 A84,84 0 1,1 276.3,482 C252,464 210,464 185.7,482 A84,84 0 1,1 185.7,398 Z" fill="url(#peanutFill)" stroke="url(#peanutLine)" stroke-width="3"/>
+            <text x="113" y="434" text-anchor="middle" class="svgt" font-size="26" font-weight="700">Internal</text>
+            <text x="113" y="466" text-anchor="middle" class="svgt" font-size="26" font-weight="700">Decision</text>
+            <text x="349" y="434" text-anchor="middle" class="svgt" font-size="26" font-weight="700">Physical</text>
+            <text x="349" y="466" text-anchor="middle" class="svgt" font-size="26" font-weight="700">Action</text>
+            <path d="M170,348 C205,320 258,320 292,344" fill="none" stroke="#1F4FB5" stroke-width="3.5" marker-end="url(#ahB)"/>
+            <path d="M292,534 C258,560 205,560 172,538" fill="none" stroke="#B8651B" stroke-width="3.5" marker-end="url(#ahR)"/>
+          </g>
+          <g id="arch-env">
+            <path d="M71,602 V636" stroke="#111" stroke-width="3" marker-end="url(#ahK2)"/>
+            <rect x="6" y="640" width="130" height="66" fill="#F2F2F2" stroke="#555" stroke-width="2.5"/>
+            <text x="71" y="681" text-anchor="middle" class="svgt" font-size="23">Actuation</text>
+            <path d="M138,673 H158" stroke="#111" stroke-width="3" marker-end="url(#ahK2)"/>
+            <path transform="translate(-23,130)" d="M190,560 a16,15 0 0,1 2,-28 a22,16 0 0,1 34,-10 a26,18 0 0,1 46,0 a22,16 0 0,1 34,10 a16,15 0 0,1 0,28 a22,12 0 0,1 -34,6 a32,14 0 0,1 -50,0 a22,12 0 0,1 -32,-6 z" fill="#F7F7F7" stroke="#A0A0A0" stroke-width="2"/>
+            <text x="231" y="681" text-anchor="middle" class="svgt" font-size="22">Environment</text>
+            <path d="M302,673 H322" stroke="#111" stroke-width="3" marker-end="url(#ahK2)"/>
+            <rect x="326" y="640" width="130" height="66" fill="#F2F2F2" stroke="#555" stroke-width="2.5"/>
+            <text x="391" y="681" text-anchor="middle" class="svgt" font-size="23">Perception</text>
+            <path d="M391,638 V606" stroke="#111" stroke-width="3" marker-end="url(#ahK2)"/>
+          </g>
+          <g id="arch-time">
+            <path d="M512,30 V700" stroke="#C0504D" stroke-width="7"/>
+            <path d="M512,4 L496,34 L528,34 Z M512,726 L496,696 L528,696 Z" fill="#C0504D"/>
+            <text transform="translate(486,100) rotate(-90)" text-anchor="middle" class="svgt" font-size="28">slower</text>
+            <text transform="translate(486,365) rotate(-90)" text-anchor="middle" class="svgt" font-size="28">Timescale</text>
+            <text transform="translate(486,630) rotate(-90)" text-anchor="middle" class="svgt" font-size="28">faster</text>
+          </g>
+        </svg>
+      </div>
+      <div class="embcol">
+        <div class="colhead">Robotic embodiments</div>
+        <svg class="brace" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true"><path d="M18,1 C11,1 10,3 10,8 L10,44 C10,48 8,50 2,50 C8,50 10,52 10,56 L10,92 C10,97 11,99 18,99"/></svg>
+        <ul class="emblist">
+          <li><img src="{{ '/media/research/icon-ground.png' | relative_url }}" alt="">Ground</li>
+          <li><img src="{{ '/media/research/icon-aerial.png' | relative_url }}" alt="">Aerial</li>
+          <li><img src="{{ '/media/research/icon-underwater.png' | relative_url }}" alt="">Underwater</li>
+          <li><img src="{{ '/media/research/icon-soft.png' | relative_url }}" alt="">Soft</li>
+          <li class="add">Additional embodiments</li>
+        </ul>
+      </div>
+    </div><div class="flow">
+      <div class="stack">
+        <div class="m contain white"><img src="{{ '/media/research/onboard-information.webp' | relative_url }}" alt="Local, onboard information: motion and perception, relative states, contact and forces, under physical constraints"></div>
+        <div class="m contain white"><img src="{{ '/media/research/interaction-challenges.webp' | relative_url }}" alt="Real-world interaction: scalability, heterogeneity, plasticity, unpredictability"></div>
+      </div>
+      <div class="m contain white"><img src="{{ '/media/research/emergent-behavior.webp' | relative_url }}" alt="Designing emergent behavior: safety, task progress, cooperation, collaboration, coordination"></div>
+
+    </div>
+
+    <div class="examples">
+      <div class="m contain white"><img src="{{ '/media/research/assistive-robot.webp' | relative_url }}" alt="A robot helping a person stand up from a wheelchair"></div>
+      <div class="m contain white"><img src="{{ '/media/research/cooperative-transport.webp' | relative_url }}" alt="Two robots carrying a long box together past a worker"></div>
+      <p class="excap"><span class="oi">physical</span> assistance</p>
+      <p class="excap"><span class="oi">object</span> transportation</p>
+
+    </div>
+  </section>
+
+  <footer id="footer" class="footer dimmable">
+    Video credits: Shibuya Crossing, Tokyo · Hanoi traffic, youtu.be/oetF3UTIwbc · BYU RaD Lab co-manipulation of an extended object, youtu.be/eg2mf6LeDlo · other clips: youtu.be/CTmgXhdHZLY, youtube.com/shorts/-FXvRHHjXSU, youtu.be/3asTHuDQjb8
+  </footer>
+</main>
+</div>
+
+<button type="button" id="poster-back" hidden>Back to overview</button>
+<script src="{{ '/assets/js/research-poster.js' | relative_url }}"></script>
+</body>
+</html>

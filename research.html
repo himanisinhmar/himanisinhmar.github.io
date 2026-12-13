@@ -9,7 +9,7 @@ title: Research
   My work spans <strong>safe autonomy</strong>, <strong>multi-agent systems</strong>, and <strong>bio-inspired robotics</strong> — developing controllers and planners that are provably correct and deployable on resource-constrained hardware.
 </p>
 
-<div class="research-themes-bar">
+<div class="research-themes-bar" aria-label="Research themes">
   <span class="theme-pill theme-pill--swarm">Swarm Intelligence</span>
   <span class="theme-pill theme-pill--control">Safe Control</span>
   <span class="theme-pill theme-pill--formal">Formal Methods</span>
@@ -17,30 +17,59 @@ title: Research
   <span class="theme-pill theme-pill--aerospace">Aerospace Systems</span>
 </div>
 
-<div class="project-grid">
-{% for project in site.projects %}
-  <a class="project-card" href="{{ project.url | relative_url }}">
-    <div class="project-card__image">
-      {% if project.images[0] %}
-        <img src="{{ project.images[0] | prepend: '/img/' | relative_url }}" alt="{{ project.title }}">
+{% for group in site.data.research.groups %}
+  <h2 class="research-group-title" id="{{ group.id }}" style="--research-theme: {{ group.color }}">{{ group.title }}</h2>
+  {% for row in group.rows %}
+    <div class="research-row">
+      {% if row.topic %}
+        <h3 class="research-row-title">{{ site.data.research.topics[row.topic] }}</h3>
       {% endif %}
-    </div>
-    <div class="project-card__body">
-      {% if project.theme %}
-        <span class="project-card__tag" style="background-color: {{ project.theme_color | default: '#11999e' }}">
-          {{ project.theme }}
-        </span>
-      {% endif %}
-      <div class="project-card__title">{{ project.title }}</div>
-      {% if project.tagline %}
-        <div class="project-card__excerpt">{{ project.tagline }}</div>
-      {% else %}
-        <div class="project-card__excerpt">{{ project.content | strip_html | truncatewords: 30 }}</div>
-      {% endif %}
-      <div class="project-card__footer">
-        <span class="project-card__readmore">Read more →</span>
+      <div class="project-grid{% if row.topic %} project-grid--research-row{% endif %}">
+        {% for entry in row.projects %}
+          {% assign project = entry %}
+          {% if entry.document %}
+            {% assign project = site.projects | where: 'relative_path', entry.document | first %}
+          {% endif %}
+          {% assign card_url = '/#research/' | append: entry.id %}
+          {% assign project_url = card_url %}
+          {% if project.collection == 'projects' %}
+            {% assign project_url = project.url %}
+          {% endif %}
+          {% assign cover = entry.poster | default: entry.image %}
+          {% if entry.collaboration %}
+            <article class="project-card">
+          {% else %}
+            <a class="project-card" href="{{ project_url | relative_url }}">
+          {% endif %}
+            {% if cover %}
+              <div class="project-card__image">
+                <img src="{{ cover | relative_url }}" alt="" loading="lazy">
+              </div>
+            {% endif %}
+            <div class="project-card__body">
+              {% if entry.topic %}
+                <span class="project-card__tag">{{ site.data.research.topics[entry.topic] }}</span>
+              {% endif %}
+              <div class="project-card__title">{{ entry.title | default: project.title }}</div>
+              <div class="project-card__excerpt">{{ project.tagline }}</div>
+              {% if entry.collaboration %}
+                <p class="project-card__collaboration">{% include research-collaboration.html lab=entry.collaboration %}</p>
+              {% endif %}
+              <div class="project-card__footer">
+                {% if entry.collaboration %}
+                  <a class="project-card__readmore" href="{{ project_url | relative_url }}">View project →</a>
+                {% else %}
+                  <span class="project-card__readmore">{% if project.collection == 'projects' %}Project details{% else %}View project{% endif %} →</span>
+                {% endif %}
+              </div>
+            </div>
+          {% if entry.collaboration %}
+            </article>
+          {% else %}
+            </a>
+          {% endif %}
+        {% endfor %}
       </div>
     </div>
-  </a>
+  {% endfor %}
 {% endfor %}
-</div>

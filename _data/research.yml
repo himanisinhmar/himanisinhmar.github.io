@@ -1,0 +1,99 @@
+topics:
+  fluid-navigation: "Navigation in dense crowds: NDD deploys on complex black-box systems"
+  across-embodiments: "Towards generalization: NDD extends across tasks and embodiments"
+  hardware-control: Hardware and control co-design
+  additional-projects: Additional projects
+
+collaborations:
+  trio:
+    lab: TRIO Lab
+    institution: Carnegie Mellon University
+    url: https://trio-cmu.github.io/trio-website/
+  ranzani:
+    lab: Morphable Biorobotics Lab
+    institution: Boston University
+    url: https://sites.bu.edu/ranzani-lab/
+
+groups:
+  - id: theme-neuromorphic
+    title: Neuromorphic Decision Dynamics (NDD) and Control
+    color: "#4f46e5"
+    rows:
+      - topic: fluid-navigation
+        projects:
+          - document: _projects/03_multi_robot_navigation.html
+            id: multi-robot-navigation
+            title: Social Navigation
+            videos: [research/social-navigation.mp4]
+            poster: /media/research/social-navigation.jpg
+            papers:
+              - label: arXiv (under review)
+                url: https://arxiv.org/abs/2610.33271
+          - id: urban-air-mobility
+            title: Urban Air Mobility
+            tagline: Decentralized deconfliction for UAVs navigating around buildings and through shared airspace.
+            videos: [urban-air-mobility.mp4]
+            poster: /media/research/urban-air-mobility.jpg
+          - id: unsignalized-intersection
+            title: Unsignalized Intersection
+            tagline: Robots coordinate passage through an unsignalized intersection using local observations of one another’s motion.
+            videos: [ndd-intersections.mp4]
+            poster: /media/research/robot-intersections.jpg
+      - topic: across-embodiments
+        projects:
+          - document: _projects/02_environment_monitoring.md
+            id: environment-monitoring
+            poster: /media/research/environment-monitoring.jpg
+          - id: multi-arm-coordination
+            title: Multi-Arm Coordination
+            tagline: Ongoing work on local decision-making for robot arms that must coordinate while sharing a workspace.
+            collaboration: trio
+            image: /media/research/multi-arm-coordination.webp
+          - id: soft-robot-control
+            title: Soft-Robot Control
+            tagline: Ongoing work on coordinating multiple degrees of freedom using an octopus-inspired soft robot.
+            collaboration: ranzani
+            videos: [research/soft-robot-control.mp4]
+            poster: /media/research/soft-robot-control.jpg
+
+  - id: theme-motion
+    title: Motion Planning and Control
+    color: "#0369a1"
+    rows:
+      - projects:
+          - document: _projects/05_aerial_motion_planning.md
+            id: aerial-motion-planning
+            topic: hardware-control
+            poster: /media/research/palm-sized-drone.jpg
+          - document: _projects/07_aerospace.md
+            id: aerospace-systems
+            topic: additional-projects
+            image: /img/los_atterr.jpg
+
+  - id: theme-collective
+    title: Collective Intelligence
+    color: "#0d9488"
+    rows:
+      - projects:
+          - document: _projects/01_minimalist_swarm.md
+            id: minimalist-swarms
+            topic: hardware-control
+            poster: /media/research/minimalist-swarm.jpg
+          - document: _projects/06_shape_morphing.md
+            id: shape-morphing-robots
+            topic: hardware-control
+            poster: /img/soro.jpg
+            demos:
+              - {file: sheetRobot.mp4, label: Robot sheet}
+              - {file: locomtion_sim.mp4, label: Simulation}
+              - {file: locomtion_exp.mp4, label: Experiment}
+
+  - id: theme-tamp
+    title: Task and Motion Planning
+    color: "#7c3aed"
+    rows:
+      - projects:
+          - document: _projects/04_tamp.md
+            id: task-and-motion-planning
+            topic: additional-projects
+            poster: /img/tampManip_setup.jpg

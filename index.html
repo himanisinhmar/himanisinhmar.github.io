@@ -60,109 +60,39 @@ title: Himani Sinhmar
   ═══════════════════════════════════════════════════════ -->
   <section class="tab-panel active" id="tab-about">
 
-    <!-- Bio text on top, full width -->
     <div class="about-text">
       <p class="about__vision">
-       <!-- I am a Postdoctoral Research Associate at Princeton University working at the intersection of robotics, control theory, neuromorphic decision-making, and game theory. My research asks how individual robots and teams can think and act simultaneously, forming fast, reliable decisions as they move and interact with the physical world and one another. I develop interpretable dynamical models of embodied decision formation and translate them into decentralized, resource-aware controllers that rely solely on local information, without explicit communication. These controllers shape fluid, goal-directed behavior in heterogeneous collectives of robots, people, and other interacting agents while providing mathematical guarantees of safety and task success in uncertain, dynamic, and social environments. -->
-       <!-- My research focuses on decision making and control for robots operating in dynamic, interactive environments, especially when sensing, computation, and communication are limited. I am interested in how robots can think and act simultaneously: using physical action to elicit useful information, resolve ambiguity, and continuously refine their decisions as they interact with the world. -->
-       <!-- I develop decision and control mechanisms that close the loop between decision, action, and interaction, enabling robots to adapt fluidly as situations unfold. -->
-       <!-- A central theme of my work is understanding how local decision and feedback mechanisms give rise to large-scale behavior.  -->
-       <!-- I study how can we design decision and control mechanisms to shape and certify the individual and collective behaviors that emerge when robots interact with people, other agents, and their environment. -->
-       My research focuses on decision-making and control for robots operating in dynamic, interactive environments, especially under limited sensing, computation, and communication.
-       My goal is to build robots that can think and act simultaneously, using physical action to elicit useful information, resolve ambiguity, and continuously adapt their decisions as they interact with the world.
-       I study how to design the underlying decision and control mechanisms so that these interactions give rise to individual and collective behaviors that we can shape and rigorously certify.
-       My work draws on control theory, nonlinear dynamical systems, computational neuroscience, and collective behavior, with the broader goal of building autonomous systems whose behavior is safe, adaptive, and interpretable by design.
-       <!-- I use tools and techniques from control theory, nonlinear dynamical systems, computational neuroscience, and collective behavior, with the broader goal of building autonomous systems whose behavior is safe, adaptive, and interpretable by design. -->
-      <!-- </p>
-      <p class="about__vision"> -->
+        My research focuses on decision-making and control for robots operating in dynamic, uncertain environments under limited sensing, power, computation, and communication.
+        My vision is to build robots that can think and act simultaneously, using physical action to elicit useful information, resolve ambiguity, and continuously adapt their decisions as they interact with the world.
+        My work sits at the intersection of neuroscience, dynamical systems, control theory, and collective behavior.
+      </p>
+      <p class="about__vision">
         I am currently working with
         <a href="https://naomi.princeton.edu/research-group/profile/">Prof. Naomi Leonard</a>
         at Princeton. I did my PhD at Cornell University with
         <a href="https://www.verifiablerobotics.com/people/">Prof. Hadas Kress-Gazit</a>,
         and my Bachelor's and Master's in Aerospace Engineering at
         <a href="https://www.iitb.ac.in/">IIT Bombay</a>.
-        <!-- I have also collaborated with the
-        <a href="https://cohengroup.lassp.cornell.edu/">Cohen Group</a> and
-        <a href="https://nlabbottcornell.weebly.com/">Laboratory for Molecular Engineering</a>
-        on <a href="https://www.nature.com/articles/s41563-024-02007-7">autonomous micron-scale origami robots</a>. -->
-      <!-- </p>
-      <p class="about__vision"> -->
         Outside of research, I enjoy running, hiking, and reading about world affairs, psychology, and philosophy of science.
+      </p>
+      <p class="about__market">
+        <strong>I’m on the academic job market for the fall 2026–27 cycle.</strong>
+        If you’d like to discuss faculty opportunities, please <a href="mailto:himani.sinhmar@princeton.edu">get in touch</a>.
       </p>
     </div>
 
-    <!-- Theme sections — 2×2 grid, below the text -->
-    <div class="theme-sections">
-
-      {% assign pauseIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>' %}
-
-      <!-- Row 1: multi-video themes side by side -->
-      <div class="theme-section">
-        <span class="theme-section__label" style="background:#4f46e5" onclick="goToTheme('theme-neuromorphic')">Neuromorphic Decision Dynamics and Control</span>
-        <div class="theme-section__videos">
-          <div class="vid-wrap" onclick="location.href='{{ '/projects/02_environment_monitoring' | relative_url }}'">
-            <video autoplay muted loop playsinline><source src="{{ '/media/env-moni.mp4' | relative_url }}" type="video/mp4"></video>
-            <button class="vid-ctrl" onclick="event.stopPropagation();toggleVid(this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button>
-          </div>
-          <div class="vid-wrap" onclick="location.href='{{ '/projects/03_multi_robot_navigation' | relative_url }}'">
-            <video autoplay muted loop playsinline><source src="{{ '/media/highway.mp4' | relative_url }}" type="video/mp4"></video>
-            <button class="vid-ctrl" onclick="event.stopPropagation();toggleVid(this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button>
-          </div>
-          <div class="vid-wrap" onclick="location.href='{{ '/projects/03_multi_robot_navigation' | relative_url }}'">
-            <video autoplay muted loop playsinline><source src="{{ '/media/hardware_video.mp4' | relative_url }}" type="video/mp4"></video>
-            <button class="vid-ctrl" onclick="event.stopPropagation();toggleVid(this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button>
-          </div>
-          <div class="vid-wrap" onclick="location.href='{{ '/projects/03_multi_robot_navigation' | relative_url }}'">
-            <video autoplay muted loop playsinline><source src="{{ '/media/crowds.mp4' | relative_url }}" type="video/mp4"></video>
-            <button class="vid-ctrl" onclick="event.stopPropagation();toggleVid(this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button>
-          </div>
-        </div>
+    {% capture research_poster %}{% include research-poster.html %}{% endcapture %}
+    <section class="research-poster" aria-label="Interactive research poster">
+      <p>
+        The interactive research map below traces my path from hardware and control co-design to neuromorphic decision dynamics for robots that adapt on the fly.
+        My next goal is to develop a two-layer cognitive architecture that lets robots actively use physical interaction as a computational resource to adapt across tasks and embodiments.
+        Click any panel to explore.
+      </p>
+      <div class="research-poster__canvas">
+        <iframe class="research-poster__frame" title="Interactive research poster"
+                loading="lazy" srcdoc="{{ research_poster | escape }}"></iframe>
       </div>
-
-      <div class="theme-section">
-        <span class="theme-section__label" style="background:#0d9488" onclick="goToTheme('theme-collective')">Collective Intelligence</span>
-        <div class="theme-section__videos">
-          <div class="vid-wrap" onclick="location.href='{{ '/projects/01_minimalist_swarm' | relative_url }}'">
-            <video autoplay muted loop playsinline><source src="{{ '/media/phd_square.mp4' | relative_url }}" type="video/mp4"></video>
-            <button class="vid-ctrl" onclick="event.stopPropagation();toggleVid(this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button>
-          </div>
-          <div class="vid-wrap" onclick="location.href='{{ '/projects/06_shape_morphing' | relative_url }}'">
-            <video autoplay muted loop playsinline><source src="{{ '/media/sheetRobot.mp4' | relative_url }}" type="video/mp4"></video>
-            <button class="vid-ctrl" onclick="event.stopPropagation();toggleVid(this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button>
-          </div>
-          <div class="vid-wrap" onclick="location.href='{{ '/projects/06_shape_morphing' | relative_url }}'">
-            <video autoplay muted loop playsinline><source src="{{ '/media/locomtion_sim.mp4' | relative_url }}" type="video/mp4"></video>
-            <button class="vid-ctrl" onclick="event.stopPropagation();toggleVid(this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button>
-          </div>
-          <div class="vid-wrap" onclick="location.href='{{ '/projects/06_shape_morphing' | relative_url }}'">
-            <video autoplay muted loop playsinline><source src="{{ '/media/locomtion_exp.mp4' | relative_url }}" type="video/mp4"></video>
-            <button class="vid-ctrl" onclick="event.stopPropagation();toggleVid(this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Row 2: single-video themes, enlarged to fill their section -->
-      <div class="theme-section theme-section--solo">
-        <span class="theme-section__label" style="background:#0369a1" onclick="goToTheme('theme-motion')">Motion Planning and Control</span>
-        <div class="theme-section__videos">
-          <div class="vid-wrap" onclick="location.href='{{ '/projects/05_aerial_motion_planning' | relative_url }}'">
-            <video autoplay muted loop playsinline><source src="{{ '/media/merl.mp4' | relative_url }}" type="video/mp4"></video>
-            <button class="vid-ctrl" onclick="event.stopPropagation();toggleVid(this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button>
-          </div>
-        </div>
-      </div>
-
-      <div class="theme-section theme-section--solo">
-        <span class="theme-section__label" style="background:#7c3aed" onclick="goToTheme('theme-tamp')">Task and Motion Planning</span>
-        <div class="theme-section__videos">
-          <div class="vid-wrap" onclick="location.href='{{ '/projects/04_tamp' | relative_url }}'">
-            <video autoplay muted loop playsinline><source src="{{ '/media/tamp-hardware.mp4' | relative_url }}" type="video/mp4"></video>
-            <button class="vid-ctrl" onclick="event.stopPropagation();toggleVid(this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button>
-          </div>
-        </div>
-      </div>
-
-    </div><!-- /theme-sections -->
+    </section>
   </section>
 
   <!-- ══════════════════════════════════════════════════════
@@ -172,59 +102,11 @@ title: Himani Sinhmar
 
     <div class="vision-block">
       <p>
-        I study how robots can make fast, reliable, and provably safe decisions when sensing, computation, communication, or actuation are limited. My work combines control theory, nonlinear dynamics, and collective intelligence to develop decentralized decision-making and control frameworks that are both mathematically grounded and deployable on real robotic systems.
+        I study how robots can make fast, reliable, and provably safe decisions even with limited onboard sensing, computation, communication, or actuation. I develop decentralized decision-making and control mechanisms that are both mathematically grounded and deployable on real robotic systems.
       </p>
     </div>
 
-    {% assign sorted_projects = site.projects | sort: 'sort_order' %}
-    {% assign themes_order = "Neuromorphic Decision Dynamics and Control,Motion Planning and Control,Collective Intelligence,Task and Motion Planning" | split: "," %}
-
-    {% for theme_name in themes_order %}
-      {% assign theme_projects = sorted_projects | where: "theme", theme_name %}
-      {% if theme_projects.size > 0 %}
-        {% assign theme_color = theme_projects[0].theme_color | default: '#0d9488' %}
-        {% case theme_name %}
-          {% when "Neuromorphic Decision Dynamics and Control" %}{% assign theme_id = "theme-neuromorphic" %}
-          {% when "Motion Planning and Control" %}{% assign theme_id = "theme-motion" %}
-          {% when "Collective Intelligence" %}{% assign theme_id = "theme-collective" %}
-          {% when "Task and Motion Planning" %}{% assign theme_id = "theme-tamp" %}
-          {% else %}{% assign theme_id = "theme-other" %}
-        {% endcase %}
-        <div class="project-theme-group" id="{{ theme_id }}">
-          <span class="section-label" style="background:{{ theme_color }}">{{ theme_name }}</span>
-          <div class="project-grid">
-            {% for project in theme_projects %}
-            <div class="project-card">
-              <div class="project-card__media">
-                {% if project.videos[0] %}
-                  <video autoplay muted loop playsinline>
-                    <source src="{{ project.videos[0] | prepend: '/media/' | relative_url }}" type="video/mp4">
-                  </video>
-                {% elsif project.images[0] %}
-                  <img src="{{ project.images[0] | prepend: '/img/' | relative_url }}" alt="{{ project.title }}">
-                {% endif %}
-              </div>
-              <div class="project-card__body">
-                <a class="project-card__title" href="{{ project.url | relative_url }}">{{ project.title }}</a>
-                <p class="project-card__synopsis">
-                  {% if project.tagline %}{{ project.tagline }}{% else %}{{ project.content | strip_html | truncatewords: 30 }}{% endif %}
-                </p>
-                <div class="project-card__links">
-                  <a class="plink plink--primary" href="{{ project.url | relative_url }}">Details →</a>
-                  {% for p in project.papers %}
-                    <a class="plink" href="{{ '/pdf/' | append: p.pdf | relative_url }}" target="_blank">{{ p.label }}</a>
-                  {% endfor %}
-                  {% if project.code %}
-                    <a class="plink" href="{{ project.code }}" target="_blank">Code</a>
-                  {% endif %}
-                </div>
-              </div>
-            </div>
-            {% endfor %}
-          </div>
-        </div>
-      {% endif %}
-    {% endfor %}
+    {% include research-projects.html %}
   </section>
 
   <!-- ══════════════════════════════════════════════════════
@@ -235,23 +117,31 @@ title: Himani Sinhmar
     <p>Advised students are marked with <sup>†</sup> and equal contributions with <sup>*</sup>.</p>
 
     <div class="pub-year-group">
-      <div class="pub-year-label">Manuscripts in Preparation</div>
+      <div class="pub-year-label">Preprints and Manuscripts in Preparation</div>
 
       <div class="pub-item">
         <div class="pub-item__title">Neuromorphic Decision Dynamics for Deadlock-free Safe Navigation in Congested Environments</div>
         <div class="pub-item__authors"><strong>Himani Sinhmar</strong>, Vaibhav Srivastava, Naomi Ehrich Leonard</div>
-        <div class="pub-item__venue">In preparation</div>
+        <div class="pub-item__links">
+          <a class="pub-link" href="https://arxiv.org/abs/2610.33271" target="_blank" rel="noopener">arXiv (under review)</a>
+        </div>
       </div>
 
       <div class="pub-item">
-        <div class="pub-item__title">Real-Time Inference of Cooperation for Path-Preserving Multi-Robot Social Navigation in Crowded Spaces</div>
-        <div class="pub-item__authors"><strong>Himani Sinhmar</strong><sup>*</sup>, Antoun K. Salib<sup>*†</sup>, Vaibhav Srivastava, Naomi Ehrich Leonard</div>
+        <div class="pub-item__title">Real-Time Inference of Cooperation for Path-Preserving Multi-Robot Social Navigation in Crowds</div>
+        <div class="pub-item__authors"><strong>Himani Sinhmar</strong><sup>*</sup>, Antoun K. Salib<sup>*†</sup>, Naomi Ehrich Leonard</div>
         <div class="pub-item__venue">In preparation</div>
       </div>
 
       <div class="pub-item">
         <div class="pub-item__title">Decentralized Neuromorphic Supervisory Control for Parsimonious Multi-Agent Persistent Environment Monitoring</div>
         <div class="pub-item__authors"><strong>Himani Sinhmar</strong>, Giovanna Amorim<sup>†</sup>, Vaibhav Srivastava, Naomi Ehrich Leonard</div>
+        <div class="pub-item__venue">In preparation</div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-item__title">Neuromorphic Decision Dynamics for Decentralized Deconfliction in Urban Air Mobility Systems</div>
+        <div class="pub-item__authors"><strong>Himani Sinhmar</strong>, Emma Zajdela, Mallory Gaspard, Maher Said, Naomi Ehrich Leonard, Simon Levin</div>
         <div class="pub-item__venue">In preparation</div>
       </div>
 
@@ -279,6 +169,39 @@ title: Himani Sinhmar
         </div>
       </div>
 
+      <div class="pub-item">
+        <div class="pub-item__title">Neuromorphic Decision Dynamics and Control for Provably Safe and Deadlock-Free Multi-Agent Navigation in Congested Environments</div>
+        <div class="pub-item__authors"><strong>Himani Sinhmar</strong>, Vaibhav Srivastava, Naomi Ehrich Leonard</div>
+        <div class="pub-item__venue">IROS 2026 Workshop</div>
+        <div class="pub-item__links">
+          <a class="pub-link" href="https://physcollabot.github.io/accepted_papers/Neuromorphic%20Decision%20Dynamics%20and%20Contro.pdf" target="_blank" rel="noopener">Paper</a>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-item__title">Cooperation-Aware Neuromorphic Decision Dynamics for Path-Preserving Navigation in Heterogeneous Crowds</div>
+        <div class="pub-item__authors"><strong>Himani Sinhmar</strong>, Antoun Salib<sup>†</sup>, Naomi Ehrich Leonard</div>
+        <div class="pub-item__venue">IROS 2026 Workshop</div>
+        <div class="pub-item__links">
+          <a class="pub-link" href="https://socialnav2026.pages.dev/papers/10_Himani_Sinhmar.pdf" target="_blank" rel="noopener">Paper</a>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-item__title">Neuromorphic Decision Dynamics for Deadlock-free Safe Navigation in Congested Environments</div>
+        <div class="pub-item__authors"><strong>Himani Sinhmar</strong>, Vaibhav Srivastava, Naomi Ehrich Leonard</div>
+        <div class="pub-item__venue">Princeton University New Invention Disclosure No. 27-4478. Patent application filed in 2026 (pending)</div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-item__title">Motion Planning and Control with Multi-Stage Construction of Invariant Sets</div>
+        <div class="pub-item__authors">Marcus Greiff, Stefano Di Cairano, <strong>Himani Sinhmar</strong></div>
+        <div class="pub-item__venue">U.S. Patent No. 12,748,434 B2, 2026</div>
+        <div class="pub-item__links">
+          <a class="pub-link" href="https://patentsgazette.uspto.gov/week39/OG/html/1550-5/US12748434-20260929.html" target="_blank" rel="noopener">Patent</a>
+        </div>
+      </div>
+
     </div>
 
     <div class="pub-year-group">
@@ -291,12 +214,6 @@ title: Himani Sinhmar
         <div class="pub-item__links">
           <a class="pub-link" href="https://arxiv.org/abs/2504.11717" target="_blank">arXiv</a>
         </div>
-      </div>
-
-      <div class="pub-item">
-        <div class="pub-item__title">Motion Planning and Control with Multi-Stage Construction of Invariant Sets</div>
-        <div class="pub-item__authors">Marcus Greiff, Stefano Di Cairano, <strong>Himani Sinhmar</strong></div>
-        <div class="pub-item__venue">US Patent Application No. 18/589,946, 2025</div>
       </div>
 
     </div>
@@ -327,13 +244,13 @@ title: Himani Sinhmar
         <div class="pub-item__authors"><strong>Himani Sinhmar</strong>, Hadas Kress-Gazit</div>
         <div class="pub-item__venue">Distributed Autonomous Robotic Systems (DARS 2024)</div>
         <div class="pub-item__links">
-          <a class="pub-link" href="https://arxiv.org/abs/2404.19138" target="_blank">Paper</a>
+          <a class="pub-link" href="https://arxiv.org/abs/2404.19138" target="_blank">arXiv</a>
         </div>
       </div>
 
       <div class="pub-item">
         <div class="pub-item__title">Microscopic, Continuum, Compliant, and Electronically Configurable Metasheet Robots</div>
-        <div class="pub-item__authors">Qingkun Liu*, Wei Wang*, <strong>Himani Sinhmar</strong>, Itay Griniasty, Jason Z. Kim, et al.</div>
+        <div class="pub-item__authors">Qingkun Liu<sup>*</sup>, Wei Wang<sup>*</sup>, <strong>Himani Sinhmar</strong>, Itay Griniasty, Jason Z. Kim, Jacob T. Pelster, Parag Chaudhari, Michael F. Reynolds, Michael C. Cao, David A. Muller, Alyssa B. Apsel, Nicholas L. Abbott, Hadas Kress-Gazit, Paul L. McEuen, Itai Cohen</div>
         <div class="pub-item__venue">Nature Materials, 2024</div>
         <div class="pub-item__links">
           <a class="pub-link" href="https://www.nature.com/articles/s41563-024-02007-7" target="_blank">Paper</a>
@@ -372,7 +289,7 @@ title: Himani Sinhmar
       <div class="pub-year-label">2022</div>
 
       <div class="pub-item">
-        <div class="pub-item__title">Decentralized Control of Minimalistic Robotic Swarms For Guaranteed Target Encapsulation</div>
+        <div class="pub-item__title">Decentralized Control of Minimalistic Robotic Swarms for Guaranteed Target Encapsulation</div>
         <div class="pub-item__authors"><strong>Himani Sinhmar</strong>, Hadas Kress-Gazit</div>
         <div class="pub-item__venue">IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS 2022)</div>
         <div class="pub-item__links">
@@ -386,6 +303,7 @@ title: Himani Sinhmar
         <div class="pub-item__venue">International Journal of Adaptive Control and Signal Processing, 37(1), 278–297, 2022</div>
         <div class="pub-item__links">
           <a class="pub-link" href="https://doi.org/10.1002/acs.3524" target="_blank">Paper</a>
+          <a class="pub-link" href="https://arxiv.org/abs/2204.08666" target="_blank" rel="noopener">arXiv</a>
         </div>
       </div>
 
@@ -432,7 +350,7 @@ title: Himani Sinhmar
         <span class="cv-card__icon">📄</span>
         <div>
           <div class="cv-card__title">Curriculum Vitae</div>
-          <div class="cv-card__sub">Full academic CV, 4 pages</div>
+          <div class="cv-card__sub">Full academic CV, 5 pages</div>
         </div>
       </a>
     </div>
@@ -455,36 +373,69 @@ title: Himani Sinhmar
   // ── Tab switching ──
   const tabs   = Array.from(document.querySelectorAll('.tab'));
   const panels = Array.from(document.querySelectorAll('.tab-panel'));
+  const tabBar = document.querySelector('.tabs');
 
-  // ── Video hover toggle ──
-  window.toggleVid = function(btn) {
-    const video = btn.closest('.vid-wrap').querySelector('video');
-    const pauseIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
-    const playIcon  = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>';
-    if (video.paused) { video.play(); btn.innerHTML = pauseIcon; }
-    else              { video.pause(); btn.innerHTML = playIcon; }
-  };
-
-  function switchTab(id) {
+  function switchTab(id, hash = id) {
     tabs.forEach(t =>   t.classList.toggle('active', t.dataset.tab === id));
     panels.forEach(p => p.classList.toggle('active', p.id === 'tab-' + id));
-    history.replaceState(null, '', '#' + id);
+    history.replaceState(null, '', '#' + hash);
+    if (hash === id) {
+      const panel = document.getElementById('tab-' + id);
+      if (panel && panel.getBoundingClientRect().top < tabBar.offsetHeight) panel.scrollIntoView();
+    }
   }
   window.switchTabGlobal = switchTab;
 
   tabs.forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
 
-  const hash = window.location.hash.slice(1);
-  if (hash && ['about','research','publications','cv'].includes(hash)) switchTab(hash);
+  function followTabHash() {
+    const hash = window.location.hash.slice(1);
+    const [tab, cardId] = hash.split('/');
+    if (!tabs.some(t => t.dataset.tab === tab)) return;
 
-  // ── Navigate to theme in research tab ──
-  window.goToTheme = function(themeId) {
-    switchTab('research');
-    requestAnimationFrame(() => {
-      const el = document.getElementById(themeId);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    switchTab(tab, hash);
+    if (tab === 'research' && cardId) {
+      const section = document.getElementById(cardId);
+      section?.scrollIntoView();
+    }
+  }
+
+  followTabHash();
+  window.addEventListener('hashchange', followTabHash);
+
+  document.querySelectorAll('.project-card__demo').forEach(button => {
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+
+      const card = button.closest('.project-card');
+      const video = card.querySelector('video');
+      video.setAttribute('aria-label', button.textContent.trim() + ' demo');
+      video.removeAttribute('poster');
+      video.querySelector('source').src = button.dataset.demoSrc;
+      video.load();
+      video.play().catch(() => {});
+      card.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', 'false');
+      button.setAttribute('aria-pressed', 'true');
     });
-  };
+  });
+
+  if ('IntersectionObserver' in window) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const startedPreviews = new WeakSet();
+    const observer = new IntersectionObserver(entries => {
+      for (const { target: video, intersectionRatio } of entries) {
+        if (intersectionRatio >= 0.5 && !reducedMotion.matches && !startedPreviews.has(video)) {
+          startedPreviews.add(video);
+          video.play().catch(() => {});
+        } else if (intersectionRatio === 0 && !video.paused) {
+          video.pause();
+          startedPreviews.delete(video);
+        }
+      }
+    }, { threshold: [0, 0.5] });
+
+    document.querySelectorAll('video[data-preview]').forEach(video => observer.observe(video));
+  }
 
   // ── Dark mode ──
   const html   = document.documentElement;
@@ -494,16 +445,23 @@ title: Himani Sinhmar
 
   function applyDark(on) {
     html.classList.toggle('dark', on);
-    if (toggle) toggle.innerHTML = on ? sunSVG : moonSVG;
+    if (toggle) {
+      toggle.innerHTML = on ? sunSVG : moonSVG;
+      toggle.setAttribute('aria-label', on ? 'Switch to light mode' : 'Switch to dark mode');
+    }
   }
 
-  applyDark(localStorage.getItem('dark') === '1');
+  applyDark(html.classList.contains('dark'));
 
   if (toggle) {
     toggle.addEventListener('click', () => {
       const isDark = !html.classList.contains('dark');
-      localStorage.setItem('dark', isDark ? '1' : '0');
       applyDark(isDark);
+      try {
+        localStorage.setItem('dark', isDark ? '1' : '0');
+      } catch {
+        // The toggle still works for the current page.
+      }
     });
   }
 })();

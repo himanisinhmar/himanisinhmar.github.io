@@ -1,0 +1,91 @@
+<nav class="research-sections" aria-label="Research topics">
+  {% for group in site.data.research.groups %}
+    <a href="#research/{{ group.id }}" style="--research-theme: {{ group.color }}">{{ group.title }}</a>
+  {% endfor %}
+</nav>
+
+{% for group in site.data.research.groups %}
+  <section class="project-theme-group" id="{{ group.id }}" aria-labelledby="{{ group.id }}-title" style="--research-theme: {{ group.color }}">
+    <h2 class="project-theme-title" id="{{ group.id }}-title">{{ group.title }}</h2>
+    {% for row in group.rows %}
+      <div class="research-row">
+        {% assign card_heading = 'h3' %}
+        {% if row.topic %}
+          <h3 class="research-row-title">{{ site.data.research.topics[row.topic] }}</h3>
+          {% assign card_heading = 'h4' %}
+        {% endif %}
+        <div class="project-grid">
+          {% for entry in row.projects %}
+            {% assign project = entry %}
+            {% if entry.document %}
+              {% assign project = site.projects | where: 'relative_path', entry.document | first %}
+            {% endif %}
+            {% assign demos = entry.demos | default: project.demos %}
+            {% assign first_demo = demos | first %}
+            {% assign title = entry.title | default: project.title %}
+            {% assign video_file = first_demo.file | default: entry.videos[0] | default: project.videos[0] %}
+            {% assign papers = entry.papers | default: project.papers %}
+            {% assign image_url = entry.image %}
+            {% if image_url == nil and project.images[0] %}
+              {% assign image_url = project.images[0] | prepend: '/img/' %}
+            {% endif %}
+
+            <article class="project-card" id="{{ entry.id }}" tabindex="-1" aria-labelledby="{{ entry.id }}-title">
+              {% if video_file %}
+                <div class="project-card__media">
+                  <video data-preview controls muted loop playsinline preload="none"
+                         aria-label="{{ first_demo.label | default: title | escape }} demo"
+                         {% if entry.poster %}poster="{{ entry.poster | relative_url }}"{% endif %}>
+                    <source src="{{ video_file | prepend: '/media/' | relative_url }}" type="video/mp4">
+                  </video>
+                </div>
+              {% elsif image_url %}
+                <div class="project-card__media">
+                  <img src="{{ image_url | relative_url }}" loading="lazy" alt="{{ title | escape }}">
+                </div>
+              {% endif %}
+
+              <div class="project-card__body">
+                {% if entry.topic %}
+                  <span class="project-card__tag">{{ site.data.research.topics[entry.topic] }}</span>
+                {% endif %}
+                <{{ card_heading }} class="project-card__title" id="{{ entry.id }}-title">{{ title }}</{{ card_heading }}>
+                <p class="project-card__synopsis">{{ project.tagline }}</p>
+                {% if entry.collaboration %}
+                  <p class="project-card__collaboration">{% include research-collaboration.html lab=entry.collaboration %}</p>
+                {% endif %}
+                {% if demos %}
+                  <div class="project-card__demos" role="group" aria-label="{{ title | escape }} videos">
+                    {% for demo in demos %}
+                      <button class="plink project-card__demo" type="button"
+                              data-demo-src="{{ demo.file | prepend: '/media/' | relative_url }}"
+                              aria-pressed="{{ forloop.first }}">{{ demo.label }}</button>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+
+                {% if project.collection == 'projects' or papers or project.code %}
+                  <div class="project-card__links">
+                    {% if project.collection == 'projects' %}
+                      <a class="plink plink--primary" href="{{ project.url | relative_url }}">Project details <span aria-hidden="true">→</span></a>
+                    {% endif %}
+                    {% for paper in papers %}
+                      {% assign paper_url = paper.url %}
+                      {% if paper.pdf %}
+                        {% assign paper_url = paper.pdf | prepend: '/pdf/' | relative_url %}
+                      {% endif %}
+                      <a class="plink" href="{{ paper_url }}">{{ paper.label }}</a>
+                    {% endfor %}
+                    {% if project.code %}
+                      <a class="plink" href="{{ project.code }}">Code</a>
+                    {% endif %}
+                  </div>
+                {% endif %}
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  </section>
+{% endfor %}

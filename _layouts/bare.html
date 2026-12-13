@@ -1,8 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    try {
+      if (localStorage.getItem('dark') === '0') document.documentElement.classList.remove('dark');
+    } catch {
+      // Keep the default when browser storage is unavailable.
+    }
+  </script>
   <title>{{ page.title | default: site.title }}</title>
   <meta name="description" content="{{ site.description }}">
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}">

@@ -1,0 +1,269 @@
+/* Animated poster · canvas is 3840×2400 logical px (16:10, for a 35 × 22 in screen:
+   about 110 px per inch, so 1 pt ≈ 1.5 px). poster.js scales it to the window. */
+:root {
+  --ink: #000;
+  --body: #1f1f1f;
+  --muted: #595959;
+  --accent: #E97132;
+  --accent-ink: #B35729;
+  --eq-fill: #FDF2E6;
+  --eq-line: #D9A62C;
+  --line: #D9D9D9;
+  --pill: #F2F2F2;
+  --card: #F5F5F5;        /* matches the background of the cropped challenge icons */
+  --alert: #C00000;
+  --head: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  --text: Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+  --math: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #fff; overflow: hidden; }
+
+#viewport { position: fixed; inset: 0; overflow: hidden; background: #fff; }
+#canvas {
+  position: absolute; left: 0; top: 0; width: 3840px; height: 2400px;
+  transform-origin: 0 0; font-family: var(--text); color: var(--body);
+  font-size: 30px; line-height: 1.25;
+}
+#canvas.animating { transition: transform .85s cubic-bezier(.2, .7, .2, 1); will-change: transform; }
+body:not(.zoomed) .panel { cursor: zoom-in; }
+body.zoomed #viewport { cursor: zoom-out; }
+
+p, figure, h1, h2, h3, h4, ol, ul { margin: 0; }
+.o { color: var(--accent); }
+.oi { color: var(--accent-ink); }
+.muted { color: var(--muted); }
+.nw { white-space: nowrap; }
+em, i { font-style: italic; }
+
+/* ---------- header ---------- */
+.hdr { position: absolute; left: 48px; top: 66px; width: 3744px; height: 280px; display: flex; flex-direction: column; justify-content: space-between; }
+.hdr-top { text-align: center; }
+.hdr-text { min-width: 0; }
+.hdr-title { font: 700 74px/1.1 var(--head); color: var(--ink); letter-spacing: -.6px; white-space: nowrap; }
+.thesis {
+  background: var(--pill); border-radius: 48px; text-align: center;
+  font: 400 50px/1 var(--head); color: var(--ink); padding: 16px 40px 18px;
+}
+
+/* each label is centered over its band (left/width set inline); the indent balances the
+   letter-spacing after the last letter */
+.kicker {
+  position: absolute; top: 386px; font: 700 32px/1 var(--head); letter-spacing: .2em;
+  text-transform: uppercase; color: var(--accent-ink); text-align: center; text-indent: .2em;
+}
+
+/* ---------- panels ---------- */
+.panel {
+  position: absolute; background: #fff; border: 2px solid var(--line); border-radius: 24px;
+  padding: 26px 32px 28px; display: flex; flex-direction: column; gap: 16px; overflow: hidden;
+  transition: opacity .6s ease;
+}
+/* bands x: C1 48–640 · middle 680–2892 · C4 2932–3792 (40 gutters); rows from y 440 to 2320.
+   C1 is two mosaic tiles wide (2 × 256 + 12 gap + padding). The middle band is a 2 × 2 grid
+   of 1086 × 920 panels around the hub at (1786, 1380), the center of the band. */
+#p2 { left: 48px;   top: 440px;  width: 592px;  height: 1000px; }
+#p3 { left: 48px;   top: 1480px; width: 592px;  height: 840px; }
+#p4 { left: 680px;  top: 440px;  width: 1086px; height: 920px; }
+#p5 { left: 680px;  top: 1400px; width: 1086px; height: 920px; }
+#p6 { left: 1806px; top: 440px;  width: 1086px; height: 920px; }
+#p7 { left: 1806px; top: 1400px; width: 1086px; height: 920px; }
+#p8 { left: 2932px; top: 440px;  width: 860px;  height: 1880px; }
+
+/* Hub: the Adaptive Autonomy wheel at the center of the research block. The image is scaled so
+   its corner drawings stay inside the 280 px radius; it is nudged 6 px left so the center of its
+   arcs, not of its bounding box, sits on (1786, 1380). */
+.hub {
+  position: absolute; left: 1506px; top: 1100px; width: 560px; height: 560px; z-index: 2;
+  border-radius: 50%; overflow: hidden; background: #fff;
+  display: flex; align-items: center; justify-content: center; transition: opacity .6s ease;
+}
+.hub img { width: 500px; height: auto; display: block; transform: translateX(-6px); }
+
+/* The four panels around the hub have a concave cut-out facing it. poster.js draws their
+   border as an SVG outline (a CSS border cannot follow the arc) and sets a matching clip-path. */
+.panel[data-notch]:has(> .outline) { border: none; }
+.outline { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.outline path { fill: none; stroke: var(--line); stroke-width: 2px; }
+
+.ptitle { font: 700 46px/1.12 var(--head); letter-spacing: -.3px; color: var(--ink); display: flex; align-items: center; gap: 14px; flex: none; }
+.grow { flex: 1 1 0; min-height: 0; }
+.cite { font-size: 23px; line-height: 1.25; color: var(--muted); }
+.cite b { color: var(--ink); font-weight: 700; }
+
+.badge { width: 70px; height: 62px; flex: none; overflow: visible; }
+.badge .chk { fill: none; stroke: var(--accent); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+.badge circle { fill: var(--accent); stroke: #fff; stroke-width: 3; }
+.badge text { fill: #fff; font: 700 21px var(--head); text-anchor: middle; }
+
+/* media boxes: the child fills the box, so layout never depends on media size */
+.m { position: relative; overflow: hidden; border-radius: 10px; background: #eee; min-height: 0; min-width: 0; }
+.m > video, .m > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.m.contain > video, .m.contain > img { object-fit: contain; }
+.m.white { background: #fff; }
+.tl {
+  position: absolute; left: 8px; bottom: 8px; right: 8px; width: fit-content; font-size: 22px; line-height: 1.1; color: #fff;
+  background: rgba(0, 0, 0, .58); padding: 4px 9px; border-radius: 6px;
+}
+
+.svgt { font-family: var(--head); fill: #111; }
+.svgm { font-family: var(--math); fill: #111; }
+
+/* ---------- P2 fluid interaction / freezing-robot problem ---------- */
+.mgrid { display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: 1fr 1fr; gap: 12px; }
+.ptitle.sec2 { margin-top: 14px; }
+.freeze { flex: none; height: 262px; }
+
+/* ---------- P3 key insight ---------- */
+#p3 { justify-content: space-around; gap: 12px; padding-top: 30px; padding-bottom: 30px; }
+.insight { display: flex; align-items: center; gap: 24px; font: 400 30px/1.3 var(--head); color: var(--ink); }
+.bang { font: 900 110px/1 var(--head); color: var(--alert); flex: none; width: 38px; text-align: center; }
+.question { font: 700 40px/1.22 var(--head); color: var(--ink); text-align: center; }
+.loop { display: flex; justify-content: center; align-items: center; }
+.loop svg { width: 100%; height: auto; display: block; }
+
+/* ---------- P4 NDD ---------- */
+.ndd-arch { flex: none; display: flex; justify-content: center; }
+.ndd-arch svg { width: 100%; max-width: 920px; height: auto; display: block; }
+/* closed-loop figure (replaces the deck's callout) with the citation beside it */
+.p4mid { display: grid; grid-template-columns: 640px 1fr; gap: 24px; align-items: end; flex: none; }
+.closedloop { width: 640px; height: auto; display: block; }
+/* equations: bottom left; the right edge stops short of the cut-out */
+.eqcol { display: flex; flex-direction: column; gap: 8px; min-height: 0; width: 720px; }
+.eqhead { font-size: 27px; text-align: center; color: var(--ink); }
+.eqbox {
+  background: var(--eq-fill); border: 2.5px solid var(--eq-line); border-radius: 4px;
+  padding: 8px 12px; display: flex; flex-direction: column; justify-content: space-evenly;
+}
+.eqlbl { font-size: 25px; line-height: 1.15; color: var(--muted); text-align: center; }
+.eqlbl math { font-size: 26px; color: var(--muted); }
+math { font-family: var(--math); }
+math.eq { font-size: 34px; color: var(--ink); margin: 0; }
+math .fb { color: var(--accent-ink); }
+/* time-derivative dot: a round dot (U+22C5) with a little space above the letter */
+math .dot { padding-bottom: .1em; }
+math .fbl { font-family: var(--text); font-size: 21px; font-weight: 700; color: var(--accent-ink); }
+
+/* ---------- P5 navigation (cut-out top right) ---------- */
+.p5top { flex: none; min-height: 190px; display: flex; flex-direction: column; gap: 14px; }
+.p5top .ptitle { width: 744px; }
+.sub { font-size: 30px; line-height: 1.2; color: var(--ink); flex: none; }
+.p5top .sub { width: 770px; }
+/* two videos with captions and citations in aligned rows */
+.duo { display: grid; grid-template-columns: 1.5fr 1fr; grid-template-rows: 1fr auto auto; gap: 6px 20px; }
+.duo .m { min-height: 0; }
+/* V09 (left) starts right under the subtitle; V08 (right) starts lower, below the cut-out:
+   26 padding + 190 + 16 gap + 76 = 308 px from the panel top, 16 px clear of the arc */
+.duo > .m + .m { margin-top: 76px; }
+.cap { font-size: 29px; text-align: center; line-height: 1.1; color: var(--ink); align-self: start; }
+.duo .cite { text-align: center; font-size: 21px; }
+.featboxes { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; flex: none; }
+.feat { list-style: none; padding: 6px 18px; border: 2px solid var(--ink); border-radius: 14px; font: 400 27px/1.34 var(--head); color: var(--ink); margin: 0; }
+.feat b { font-weight: 700; }
+
+/* ---------- P6 generalization ---------- */
+.blk { display: flex; flex-direction: column; gap: 8px; min-height: 0; min-width: 0; }
+.tag-o {
+  align-self: center; border: 2.5px solid var(--accent); padding: 3px 14px; font-size: 28px; line-height: 1.15;
+  color: var(--ink); text-align: center;
+}
+/* cut-out bottom left: two rows of two blocks (UAM + monitoring, then multi-arm + soft robot) */
+.p6top { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+/* The second row starts 273 px in (305 px from the panel edge), so its bottom-left corner clears
+   the cut-out. The soft-robot column is as wide as its label on one line; multi-arm takes the rest. */
+.p6bot { margin-left: 273px; grid-template-columns: minmax(0, 1fr) min-content; }
+#octo .tag-o { white-space: nowrap; }
+/* a box that shows its video whole, at the clip's own shape, centered in the space */
+.fit { display: flex; align-items: center; justify-content: center; min-height: 0; min-width: 0; }
+.fit > video { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; border-radius: 10px; }
+#p6 .blk > .cite { text-align: center; }
+
+/* ---------- P7 co-design (cut-out top left) ---------- */
+/* title, sheet citation and questions all start 288 px in, beside the cut-out; the questions
+   box's bottom edge then sets where the videos start */
+.p7top { flex: none; margin-left: 288px; display: flex; flex-direction: column; gap: 14px; }
+.sheet { display: flex; flex-direction: column; gap: 4px; }
+.sheet .it { text-align: left; }
+.p7a { display: grid; grid-template-columns: 1.29fr 1fr; grid-template-rows: auto 1fr auto; gap: 6px 22px; min-height: 0; }
+.p7a .cap { align-self: end; }
+.p7a .cite { text-align: center; }
+.it { font-style: italic; font-size: 28px; line-height: 1.15; text-align: center; color: var(--ink); }
+.qbox { border: 2px solid var(--ink); padding: 12px 22px 12px 60px; font-size: 30px; line-height: 1.24; color: var(--ink); flex: none; margin: 0 0 0 288px; }
+.qbox li + li { margin-top: 8px; }
+
+/* ---------- P8 dynamical foundations ---------- */
+.pill { background: var(--pill); border-radius: 22px; padding: 10px 20px; font-size: 30px; text-align: center; color: var(--ink); flex: none; }
+/* three cards on top, each at its own shape: onboard info and the real-world interaction card
+   stacked on the left, emergent behavior on the right.  The widths (326 : 448 of 774) make both
+   columns the same height: 326/0.980 + 12 + 326/1.566 = 448/0.810 (width/height of each card). */
+.flow { display: grid; grid-template-columns: 326fr 448fr; align-items: center; gap: 18px; flex: none; }
+.flow .stack { display: flex; flex-direction: column; gap: 12px; }
+.flow .m { height: auto; }
+.flow .m > img { position: static; height: auto; }
+.barrow { width: 48px; height: 40px; }
+.edm {
+  background: #E1EDDB; border: 2.5px dashed #9CC48A; border-radius: 18px; padding: 22px 10px;
+  font: 700 30px/1.2 var(--head); text-align: center; color: var(--ink);
+}
+.boxline { border: 2px solid var(--ink); padding: 6px 14px; font: 400 30px/1.2 var(--head); text-align: center; color: var(--ink); flex: none; margin: 0 10px; }
+.composite { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; min-height: 0; align-items: stretch; flex: none; }
+.archwrap { min-height: 0; min-width: 0; display: flex; justify-content: center; align-items: center; }
+.archwrap svg { width: 100%; height: auto; display: block; }
+/* task taxonomy (left) and robot embodiments (right), as in TT slide 12 */
+.taxcol, .embcol { display: grid; grid-template-rows: auto 1fr; gap: 8px 6px; min-height: 0; }
+.taxcol { grid-template-columns: 182px 18px; }
+.embcol { grid-template-columns: 18px 152px; }
+.colhead { grid-column: 1 / -1; font: 400 24px/1.1 var(--head); color: var(--ink); text-align: center; }
+.brace { width: 18px; height: 100%; overflow: visible; }
+.brace path { fill: none; stroke: #222; stroke-width: 2.5px; vector-effect: non-scaling-stroke; }
+.taxlist, .emblist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+.taxlist { min-height: 0; }
+.taxlist li { border: 2px solid; border-radius: 10px; padding: 6px 4px; font: 400 24px/1.1 var(--head); text-align: center; color: var(--ink); flex: 1 1 0; display: flex; align-items: center; justify-content: center; }
+.taxlist .nav { background: #FFF2CC; border-color: #D6B656; }
+.taxlist .env { background: #FFE6CC; border-color: #D79B00; }
+.taxlist .obj { background: #FFD4BF; border-color: #9673A6; }
+.taxlist .phy { background: #FFC5AD; border-color: #000; }
+.taxlist .add, .emblist .add { background: #fff; border: 2px dashed #222; }
+.emblist { min-height: 0; }
+.emblist li { background: var(--card); border: 2px solid #666; border-radius: 10px; padding: 6px 4px; font: 400 23px/1.1 var(--head); text-align: center; color: #333; flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.emblist li img { height: 34px; width: auto; display: block; }
+.emblist li.add { color: var(--ink); }
+
+/* three example images (from the Thrust 2 / Penn State application tiles) */
+/* two rows: physical assistance + object transportation, then multi-arm centered beneath */
+.examples { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap: 8px 18px; flex: none; }
+.examples > .m { aspect-ratio: 1; }
+/* every section is as big as the width allows; the height left over is shared between them */
+#p8 { justify-content: space-between; }
+.examples .wide { grid-column: 1 / -1; justify-self: center; width: calc(50% - 9px); }
+.examples .excap.wide { width: auto; }
+.examples .m { border: 2px solid var(--line); }
+.excap { font: 400 27px/1.15 var(--head); text-align: center; color: var(--ink); }
+.excap .muted { display: block; font-size: 22px; margin-top: 2px; }
+
+/* ---------- footer ---------- */
+.footer { position: absolute; left: 48px; top: 2346px; width: 3744px; font-size: 22px; color: var(--muted); text-align: center; }
+
+/* ---------- zoom: other panels fade ---------- */
+.panel.dim, .dimmable.dim { opacity: .22; }
+
+@media (prefers-reduced-motion: reduce) {
+  #canvas.animating { transition: none; }
+}
+
+.panel:focus-visible { outline: 8px solid var(--accent); outline-offset: -12px; }
+.cite a { color: var(--accent-ink); }
+#poster-back {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid #c7c7c7;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font: 600 0.875rem var(--head);
+  cursor: pointer;
+}
