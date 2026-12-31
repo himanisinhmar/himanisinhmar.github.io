@@ -17,10 +17,10 @@ permalink: /projects/03_multi_robot_navigation/
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Robots use the motion of nearby robots to decide when to yield and when to proceed along their paths.">
+  <meta name="description" content="Robots coordinate in crowded spaces by continuously adapting their speed to the motion of nearby robots.">
   <meta name="theme-color" content="#12171d">
   <meta property="og:title" content="{{ page.title }}">
-  <meta property="og:description" content="Robots use the motion of nearby robots to decide when to yield and when to proceed along their paths.">
+  <meta property="og:description" content="Robots coordinate in crowded spaces by continuously adapting their speed to the motion of nearby robots.">
   <meta property="og:type" content="website">
   <title>{{ page.title }}</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -45,7 +45,7 @@ permalink: /projects/03_multi_robot_navigation/
         <p class="hero-subtitle">Neuromorphic Decision Dynamics (NDD)</p>
       </div>
       <div class="hero-bottom">
-        <p class="lede">When several robots reach a crossing together, who goes first? We study how robots can coordinate by watching each other move, without exchanging messages or assigning priorities in advance.</p>
+        <p class="lede">We study how robots can navigate crowded spaces safely and avoid deadlock using only local sensing.</p>
         <div class="hero-meta">
           <p class="authors">Himani Sinhmar · Vaibhav Srivastava · Naomi Ehrich Leonard</p>
           <p class="institutions">Princeton University · Michigan State University</p>
@@ -61,9 +61,7 @@ permalink: /projects/03_multi_robot_navigation/
     <section id="overview" class="overview wrap" aria-labelledby="overview-heading">
       <div class="section-heading"><h2 id="overview-heading">Overview</h2></div>
       <div class="overview-copy">
-        <p>Robots can avoid a collision and still get stuck. At a narrow crossing, for example, two robots might both stop to let the other pass, then start again at the same time.</p>
-        <p>With NDD, each robot follows its planned path and adjusts its speed based on the positions and velocities of nearby robots. A small difference in arrival times can lead one robot to slow down while the other goes ahead. Once the crossing clears, each robot returns to its usual speed.</p>
-        <p>Our paper identifies conditions under which robots using this controller avoid collisions and keep moving toward their goals. These conditions depend on how far the robots can sense, how quickly they can respond, and where their paths intersect.</p>
+        <p>With NDD, each robot’s internal decision state evolves continuously in response to the relative positions and velocities of nearby robots. This state modulates the robot’s speed along its planned path. Each change in speed affects what neighboring robots sense and how they move in turn. Coordination emerges from this feedback without the robots exchanging messages or computing a traversal order.</p>
       </div>
     </section>
 
@@ -99,7 +97,7 @@ permalink: /projects/03_multi_robot_navigation/
           <a class="text-link" href="assets/antipodal.mp4" target="_blank" rel="noopener">Open video <span aria-hidden="true">↗</span></a></article>
         <article class="video-story"><video controls playsinline preload="metadata" poster="assets/human-poster.jpg" aria-label="Six robots and a follower navigating with a person moving through the workspace"><source src="assets/human-interaction.mp4" type="video/mp4"><a href="assets/human-interaction.mp4">Watch the human-interaction experiment</a></video>
           <h3>Sharing space with a person</h3>
-          <p>In an extension developed with Antoun K. Salib, robots use observed motion to estimate whether others are yielding and adjust their speed accordingly.</p>
+          <p>In an extension developed with Antoun K. Salib, robots estimate cooperation from the motion of nearby agents and adapt their speed accordingly.</p>
           <a class="text-link" href="assets/human-interaction.mp4" target="_blank" rel="noopener">Open video <span aria-hidden="true">↗</span></a></article>
       </div>
     </section>
