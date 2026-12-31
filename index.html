@@ -50,6 +50,7 @@ title: Himani Sinhmar
   ═══════════════════════════════════════════════════════ -->
   <nav class="tabs" role="tablist">
     <button class="tab active" data-tab="about">About</button>
+    <button class="tab" data-tab="research">Research</button>
     <button class="tab" data-tab="publications">Publications</button>
     <button class="tab" data-tab="cv">CV</button>
   </nav>
@@ -87,16 +88,34 @@ title: Himani Sinhmar
       </p>
     </section>
 
-    <section class="home-research" id="research" aria-labelledby="research-title">
-      <h2 id="research-title">Research</h2>
-      <div class="vision-block">
-        <p>
-          I study how robots can make fast, reliable, and provably safe decisions even with limited onboard sensing, computation, communication, or actuation. I develop decentralized decision-making and control mechanisms that are both mathematically grounded and deployable on real robotic systems.
-        </p>
+    <section class="home-research" aria-labelledby="research-title">
+      <div class="home-research__header">
+        <h2 id="research-title">Research</h2>
+        <a href="#research">View all research <span aria-hidden="true">→</span></a>
       </div>
-
-      {% include research-projects.html %}
+      <div class="home-research__topics">
+        {% for group in site.data.research.groups %}
+          {% assign preview = group.rows[0].projects[0] %}
+          <a class="project-card" href="#research/{{ group.id }}">
+            <img src="{{ preview.poster | default: preview.image | relative_url }}" alt="" loading="lazy">
+            <span class="project-card__title">{{ group.title }}</span>
+          </a>
+        {% endfor %}
+      </div>
     </section>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       RESEARCH
+  ═══════════════════════════════════════════════════════ -->
+  <section class="tab-panel" id="tab-research">
+    <div class="vision-block">
+      <p>
+        I study how robots can make fast, reliable, and provably safe decisions even with limited onboard sensing, computation, communication, or actuation. I develop decentralized decision-making and control mechanisms that are both mathematically grounded and deployable on real robotic systems.
+      </p>
+    </div>
+
+    {% include research-projects.html %}
   </section>
 
   <!-- ══════════════════════════════════════════════════════
@@ -371,7 +390,7 @@ title: Himani Sinhmar
   function switchTab(id, hash = id) {
     tabs.forEach(t =>   t.classList.toggle('active', t.dataset.tab === id));
     panels.forEach(p => p.classList.toggle('active', p.id === 'tab-' + id));
-    history.replaceState(null, '', '#' + hash);
+    if (hash) history.replaceState(null, '', '#' + hash);
     if (hash === id) {
       const panel = document.getElementById('tab-' + id);
       if (panel && panel.getBoundingClientRect().top < tabBar.offsetHeight) panel.scrollIntoView();
@@ -383,13 +402,12 @@ title: Himani Sinhmar
 
   function followTabHash() {
     const hash = window.location.hash.slice(1);
-    const [tab, researchId] = hash.split('/');
-    if (tab === 'research') {
-      switchTab('about', hash);
-      const section = document.getElementById(researchId || 'research');
-      section?.scrollIntoView();
-    } else if (tabs.some(t => t.dataset.tab === tab)) {
-      switchTab(tab, hash);
+    const [tab, researchId] = (hash || 'about').split('/');
+    if (!tabs.some(t => t.dataset.tab === tab)) return;
+
+    switchTab(tab, hash);
+    if (tab === 'research' && researchId) {
+      document.getElementById(researchId)?.scrollIntoView();
     }
   }
 
