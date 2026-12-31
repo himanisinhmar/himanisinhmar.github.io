@@ -88,21 +88,9 @@ title: Himani Sinhmar
       </p>
     </section>
 
-    <section class="home-research" aria-labelledby="research-title">
-      <div class="home-research__header">
-        <h2 id="research-title">Research</h2>
-        <a href="#research">View all research <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="home-research__topics">
-        {% for group in site.data.research.groups %}
-          {% assign preview = group.rows[0].projects[0] %}
-          <a class="project-card" href="#research/{{ group.id }}">
-            <img src="{{ preview.poster | default: preview.image | relative_url }}" alt="" loading="lazy">
-            <span class="project-card__title">{{ group.title }}</span>
-          </a>
-        {% endfor %}
-      </div>
-    </section>
+    <div class="home-research">
+      {% include research-projects.html preview=true %}
+    </div>
   </section>
 
   <!-- ══════════════════════════════════════════════════════
@@ -407,7 +395,9 @@ title: Himani Sinhmar
 
     switchTab(tab, hash);
     if (tab === 'research' && researchId) {
-      document.getElementById(researchId)?.scrollIntoView();
+      const target = document.getElementById(researchId);
+      target?.focus({ preventScroll: true });
+      target?.scrollIntoView();
     }
   }
 

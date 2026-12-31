@@ -1,12 +1,18 @@
-<nav class="research-sections" aria-label="Research topics">
-  {% for group in site.data.research.groups %}
-    <a href="#research/{{ group.id }}" style="--research-theme: {{ group.color }}">{{ group.title }}</a>
-  {% endfor %}
-</nav>
+{% unless include.preview %}
+  <nav class="research-sections" aria-label="Research topics">
+    {% for group in site.data.research.groups %}
+      <a href="#research/{{ group.id }}" style="--research-theme: {{ group.color }}">{{ group.title }}</a>
+    {% endfor %}
+  </nav>
+{% endunless %}
 
 {% for group in site.data.research.groups %}
-  <section class="project-theme-group" id="{{ group.id }}" aria-labelledby="{{ group.id }}-title" style="--research-theme: {{ group.color }}">
-    <h2 class="project-theme-title" id="{{ group.id }}-title">{{ group.title }}</h2>
+  {% assign group_id = group.id %}
+  {% if include.preview %}
+    {% assign group_id = group.id | prepend: 'preview-' %}
+  {% endif %}
+  <section class="project-theme-group" id="{{ group_id }}" aria-labelledby="{{ group_id }}-title" style="--research-theme: {{ group.color }}">
+    <h2 class="project-theme-title" id="{{ group_id }}-title">{{ group.title }}</h2>
     {% for row in group.rows %}
       <div class="research-row">
         {% assign card_heading = 'h3' %}
@@ -30,21 +36,32 @@
               {% assign image_url = project.images[0] | prepend: '/img/' %}
             {% endif %}
 
-            <article class="project-card" id="{{ entry.id }}" tabindex="-1" aria-labelledby="{{ entry.id }}-title">
+            {% capture media %}
               {% if video_file %}
                 <div class="project-card__media">
-                  <video data-preview controls muted loop playsinline preload="none"
-                         aria-label="{{ first_demo.label | default: title | escape }} demo"
+                  <video data-preview muted loop playsinline preload="none"
+                         {% if include.preview %}aria-hidden="true"{% else %}controls aria-label="{{ first_demo.label | default: title | escape }} demo"{% endif %}
                          {% if entry.poster %}poster="{{ entry.poster | relative_url }}"{% endif %}>
                     <source src="{{ video_file | prepend: '/media/' | relative_url }}" type="video/mp4">
                   </video>
                 </div>
               {% elsif image_url %}
                 <div class="project-card__media">
-                  <img src="{{ image_url | relative_url }}" loading="lazy" alt="{{ title | escape }}">
+                  <img src="{{ image_url | relative_url }}" loading="lazy" alt="{% unless include.preview %}{{ title | escape }}{% endunless %}">
                 </div>
               {% endif %}
+            {% endcapture %}
 
+            {% if include.preview %}
+              <a class="project-card" href="#research/{{ entry.id }}">
+                {{ media }}
+                <{{ card_heading }} class="project-card__title">{{ title }}</{{ card_heading }}>
+              </a>
+              {% continue %}
+            {% endif %}
+
+            <article class="project-card" id="{{ entry.id }}" tabindex="-1" aria-labelledby="{{ entry.id }}-title">
+              {{ media }}
               <div class="project-card__body">
                 {% if entry.topic %}
                   <span class="project-card__tag">{{ site.data.research.topics[entry.topic] }}</span>
