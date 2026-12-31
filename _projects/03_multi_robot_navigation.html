@@ -45,7 +45,7 @@ permalink: /projects/03_multi_robot_navigation/
         <p class="hero-subtitle">Neuromorphic Decision Dynamics (NDD)</p>
       </div>
       <div class="hero-bottom">
-        <p class="lede">We study how robots can navigate crowded spaces safely and avoid deadlock using only local sensing.</p>
+        <p class="lede">How can we design local interactions between robots to guarantee that the entire group moves safely and makes progress through a crowded space?</p>
         <div class="hero-meta">
           <p class="authors">Himani Sinhmar · Vaibhav Srivastava · Naomi Ehrich Leonard</p>
           <p class="institutions">Princeton University · Michigan State University</p>
@@ -61,7 +61,12 @@ permalink: /projects/03_multi_robot_navigation/
     <section id="overview" class="overview wrap" aria-labelledby="overview-heading">
       <div class="section-heading"><h2 id="overview-heading">Overview</h2></div>
       <div class="overview-copy">
-        <p>With NDD, each robot’s internal decision state evolves continuously in response to the relative positions and velocities of nearby robots. This state modulates the robot’s speed along its planned path. Each change in speed affects what neighboring robots sense and how they move in turn. Coordination emerges from this feedback without the robots exchanging messages or computing a traversal order.</p>
+        <p>
+          With NDD, each robot’s decision and attention states evolve continuously in response to the relative motion of nearby robots. These states shape its speed along its planned path, changing what its neighbors sense and how they respond.
+          As a conflict becomes urgent, this feedback amplifies small differences in timing, breaking collective indecision and spacing out the robots’ arrivals at a crossing. Robots coordinate their passage without exchanging messages or computing a traversal order.
+          For teams of robots running NDD, we derive conditions on sensing, actuation, feedback, and path geometry under which this single feedback loop guarantees both <strong>safety</strong> and <strong>liveness</strong>. Robots maintain safe separation at all times and resolve conflicts in finite time, avoiding both deadlock and livelock.
+          The same local controller settings work as groups form, split, and merge, regardless of the total number of robots.
+        </p>
       </div>
     </section>
 
