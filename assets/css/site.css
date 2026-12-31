@@ -215,33 +215,21 @@ a:hover { text-decoration: underline; }
   color: var(--text-2);
   font-size: 0.85rem;
 }
-.research-poster__canvas {
-  aspect-ratio: 16 / 10;
-}
-.research-poster__frame {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: #fff;
-}
-.research-poster__frame.is-expanded {
-  position: fixed;
-  inset: 0;
-  z-index: 300;
-  width: 100%;
-  height: 100dvh;
-  border: 0;
-  border-radius: 0;
-}
-body:has(.research-poster__frame.is-expanded) {
-  overflow: hidden;
+.research-poster a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 /* ============================================================
-   RESEARCH TAB
+   RESEARCH
    ============================================================ */
+.home-research {
+  margin-top: 2.75rem;
+  scroll-margin-top: 3.5rem;
+}
+.home-research > h2 {
+  margin-bottom: 0.8rem;
+}
 .vision-block {
   border-left: 3px solid var(--accent);
   background: var(--accent-bg);

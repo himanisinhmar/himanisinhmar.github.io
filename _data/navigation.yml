@@ -3,7 +3,7 @@ main:
   # - title: "About Me"
   #   url: /
   - title: "Research"
-    url: /research/
+    url: /#research
   - title: "Publications"
     url: /publications/
   - title: "CV"

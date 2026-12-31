@@ -50,7 +50,6 @@ title: Himani Sinhmar
   ═══════════════════════════════════════════════════════ -->
   <nav class="tabs" role="tablist">
     <button class="tab active" data-tab="about">About</button>
-    <button class="tab" data-tab="research">Research</button>
     <button class="tab" data-tab="publications">Publications</button>
     <button class="tab" data-tab="cv">CV</button>
   </nav>
@@ -76,37 +75,28 @@ title: Himani Sinhmar
         Outside of research, I enjoy running, hiking, and reading about world affairs, psychology, and philosophy of science.
       </p>
       <p class="about__market">
-        <strong>I’m on the academic job market for the fall 2026–27 cycle.</strong>
-        If you’d like to discuss faculty opportunities, please <a href="mailto:himani.sinhmar@princeton.edu">get in touch</a>.
+        <strong>I’m on the academic job market for the fall 2026–27 cycle and am also seeking industry research roles.</strong>
+        If you’d like to discuss faculty or industry research opportunities, please <a href="mailto:himani.sinhmar@princeton.edu">get in touch</a>.
       </p>
     </div>
 
-    {% capture research_poster %}{% include research-poster.html %}{% endcapture %}
     <section class="research-poster" aria-label="Interactive research poster">
       <p>
-        The interactive research map below traces my path from hardware and control co-design to neuromorphic decision dynamics for robots that adapt on the fly.
+        The <a href="{{ '/research-poster.html' | relative_url }}">interactive research map</a> traces my path from hardware and control co-design to neuromorphic decision dynamics for robots that adapt on the fly.
         My next goal is to develop a two-layer cognitive architecture that lets robots actively use physical interaction as a computational resource to adapt across tasks and embodiments.
-        Click any panel to explore.
       </p>
-      <div class="research-poster__canvas">
-        <iframe class="research-poster__frame" title="Interactive research poster"
-                loading="lazy" srcdoc="{{ research_poster | escape }}"></iframe>
-      </div>
     </section>
-  </section>
 
-  <!-- ══════════════════════════════════════════════════════
-       RESEARCH
-  ═══════════════════════════════════════════════════════ -->
-  <section class="tab-panel" id="tab-research">
+    <section class="home-research" id="research" aria-labelledby="research-title">
+      <h2 id="research-title">Research</h2>
+      <div class="vision-block">
+        <p>
+          I study how robots can make fast, reliable, and provably safe decisions even with limited onboard sensing, computation, communication, or actuation. I develop decentralized decision-making and control mechanisms that are both mathematically grounded and deployable on real robotic systems.
+        </p>
+      </div>
 
-    <div class="vision-block">
-      <p>
-        I study how robots can make fast, reliable, and provably safe decisions even with limited onboard sensing, computation, communication, or actuation. I develop decentralized decision-making and control mechanisms that are both mathematically grounded and deployable on real robotic systems.
-      </p>
-    </div>
-
-    {% include research-projects.html %}
+      {% include research-projects.html %}
+    </section>
   </section>
 
   <!-- ══════════════════════════════════════════════════════
@@ -393,13 +383,13 @@ title: Himani Sinhmar
 
   function followTabHash() {
     const hash = window.location.hash.slice(1);
-    const [tab, cardId] = hash.split('/');
-    if (!tabs.some(t => t.dataset.tab === tab)) return;
-
-    switchTab(tab, hash);
-    if (tab === 'research' && cardId) {
-      const section = document.getElementById(cardId);
+    const [tab, researchId] = hash.split('/');
+    if (tab === 'research') {
+      switchTab('about', hash);
+      const section = document.getElementById(researchId || 'research');
       section?.scrollIntoView();
+    } else if (tabs.some(t => t.dataset.tab === tab)) {
+      switchTab(tab, hash);
     }
   }
 
